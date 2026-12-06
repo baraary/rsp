@@ -54,7 +54,7 @@ export default defineConfig(({command}) => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          globIgnores: ['assets/aistudio/**'],
+          globIgnores: ['assets/aistudio/**', 'radiology-offline.html'],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -87,8 +87,7 @@ export default defineConfig(({command}) => {
           ],
         },
         devOptions: {
-          enabled: process.env.DISABLE_HMR !== 'true',
-          type: 'module',
+          enabled: false,
         },
       }),
       {

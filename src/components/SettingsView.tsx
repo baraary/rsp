@@ -114,6 +114,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="./radiology-offline.html"
+              download="radiology-shafa-offline.html"
+              className={`inline-flex items-center gap-1.5 rounded-lg border border-teal-300 bg-teal-50 px-3.5 py-2 text-xs font-semibold text-teal-900 hover:bg-teal-100 whitespace-nowrap ${
+                typeof window !== 'undefined' && window.location.protocol === 'file:' ? 'hidden' : ''
+              }`}
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              دانلود نسخه تک‌فایل آفلاین (برای CD)
+            </a>
+
             <button
               type="button"
               onClick={onExportJsonBackup}

@@ -3,8 +3,12 @@ import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
-// Register Service Worker for full offline capability
-if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+// Register Service Worker for full offline capability (HTTP/HTTPS only, not file://)
+if (
+  typeof window !== 'undefined' &&
+  window.location.protocol !== 'file:' &&
+  'serviceWorker' in navigator
+) {
   registerSW({immediate: true});
 }
 

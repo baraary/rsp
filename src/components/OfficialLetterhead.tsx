@@ -1,5 +1,6 @@
 import React from 'react';
 import type {LetterheadConfig} from '../types/schedule';
+import {SHAFA_LOGO_DATA_URL} from '../data/shafaLogo';
 
 interface OfficialLetterheadProps {
   letterhead: LetterheadConfig;
@@ -8,7 +9,7 @@ interface OfficialLetterheadProps {
 
 export const DefaultMedicalEmblem: React.FC<{className?: string}> = ({className = 'w-12 h-12'}) => (
   <img
-    src={`${import.meta.env.BASE_URL}shafa-logo.png`}
+    src={SHAFA_LOGO_DATA_URL}
     alt="لوگوی بیمارستان شفا"
     className={`object-contain ${className}`}
   />
@@ -18,7 +19,7 @@ export const OfficialLetterhead: React.FC<OfficialLetterheadProps> = ({
   letterhead,
   subtitle,
 }) => {
-  const logoSrc = letterhead.logoDataUrl || `${import.meta.env.BASE_URL}shafa-logo.png`;
+  const logoSrc = letterhead.logoDataUrl || SHAFA_LOGO_DATA_URL;
 
   return (
     <header className="bg-white text-black select-none">

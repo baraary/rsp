@@ -86,8 +86,10 @@ export const PWAInstallButton: React.FC = () => {
 
 export const OfflineBanner: React.FC = () => {
   const isOnline = useOnlineStatus();
+  const isStandaloneFile =
+    typeof window !== 'undefined' && window.location.protocol === 'file:';
 
-  if (isOnline) return null;
+  if (isOnline || isStandaloneFile) return null;
 
   return (
     <div
